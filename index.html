@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D2 Survivors Save Editor – free online save editor (items, runewords, gold, stash)</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="favicon-180x180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#131115">
+<link rel="canonical" href="https://d2s-editor.justplguy.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="D2 Survivors Save Editor">
+<meta property="og:url" content="https://d2s-editor.justplguy.com/">
+<meta property="og:title" content="D2 Survivors Save Editor">
+<meta property="og:description" content="Free save editor for D2 Survivors. Paste your save code, edit heroes, gear, stash, gold and progress, then paste it back into the game. Runs right in the browser.">
+<meta property="og:image" content="https://d2s-editor.justplguy.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D2 Survivors Save Editor — free online save editor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Free online save editor for D2 Survivors. Create legit uniques, sets and runewords, edit heroes, skills, stash, gold, Temper and Terror progress. Runs in your browser, nothing to install, 6 languages.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="JustPLGuy">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "D2 Survivors Save Editor", "alternateName": ["D2 Survivors save editor", "D2S editor"], "url": "https://d2s-editor.justplguy.com/", "image": "https://d2s-editor.justplguy.com/og.png?v=2", "description": "Free online save editor for D2 Survivors. Edit heroes, items, runewords, uniques, sets, stash, gold, skills, Temper and Terror progress, then paste the save back into the game. Runs in the browser, nothing to install.", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript and a modern web browser", "inLanguage": ["en", "de", "fr", "ko", "pl", "zh"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://justplguy.com/#person", "name": "JustPLGuy", "url": "https://justplguy.com/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the D2 Survivors Save Editor free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The editor is completely free, with every feature unlocked. There is no paid or demo version."}}, {"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The editor runs right in your web browser on Windows, Mac, Linux, Android and iPhone. Open the page, paste your save code and start editing."}}, {"@type": "Question", "name": "How do I edit my D2 Survivors save?", "acceptedAnswer": {"@type": "Answer", "text": "In the game open SAVES and copy your save code (it starts with D2S1:). Paste it here, make your changes, then click Review & export and paste the new code back into the game."}}, {"@type": "Question", "name": "Are the items legit?", "acceptedAnswer": {"@type": "Answer", "text": "Items are generated the same way the game generates them, so uniques, sets, runewords, magic and rare items, jewels and charms stay legit. The Save check page marks every item as legit or not legit."}}, {"@type": "Question", "name": "Can I use edited saves on the ladder?", "acceptedAnswer": {"@type": "Answer", "text": "No. The game marks edited saves, and runs with them don't count towards leaderboards. The editor is made for offline fun and for testing builds, so keep your original code."}}, {"@type": "Question", "name": "Does my save leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your save stays in your browser unless you choose Share after an export, and sharing never sends your nickname. The editor only counts exports anonymously (just +1 and the editor version, no save, no nickname), and the site uses Cloudflare Web Analytics without cookies."}}, {"@type": "Question", "name": "Which languages does the editor support?", "acceptedAnswer": {"@type": "Answer", "text": "English, German, French, Korean, Polish and Chinese."}}]}]</script>
+<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=3cbbb5ddb4">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button id="navToggle" type="button" aria-label="Menu" aria-expanded="false" data-noi18n><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+    <div class="brand"><img class="logo" src="logo.png" alt="" width="34" height="34"><div class="name"><span>Save Editor</span></div><span class="ver" id="appVer" data-noi18n>v11.20</span></div>
+    <span class="vstat" id="verStatus" role="status"></span>
+    <div id="heroWrap" class="hidden" style="position:relative">
+      <button class="heropick" id="heroBtn" type="button" aria-haspopup="true">
+        <span class="avatar" id="heroAv">--</span>
+        <span class="t"><b id="heroName">-</b><span id="heroSub">-</span></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button>
+      <div class="menu hidden" id="heroMenu"></div>
+    </div>
+    <div class="goldtop hidden" id="goldTop">Gold <b id="goldTopV">0</b></div>
+    <div style="flex:1"></div>
+    <button class="searchbtn hidden" id="searchBtn" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      Search items, stats, skills… <kbd>Ctrl K</kbd>
+    </button>
+    <div id="lang" style="position:relative"></div>
+    <button class="btn help faq" id="faqBtn" type="button" data-noi18n>FAQ</button>
+    <button class="btn help" id="helpBtn" type="button">? HOW TO USE EDITOR</button>
+    <button class="btn help" id="helpBtnM" type="button" aria-label="How to use the editor" data-noi18n>?</button>
+    <div id="badge">Checking for updates…</div>
+  </header>
+  <div id="navBack" data-noi18n></div>
+
+  <section class="loader" id="loader">
+    <div class="card">
+      <div class="row" style="gap:16px;margin-bottom:14px"><img src="logo-256.png" alt="D2 Survivors Save Editor" width="88" height="88" style="border-radius:50%">
+        <div><div class="wm" data-noi18n><b>D2</b> <span>survivors save editor</span> <span id="loadVer" class="ver">v11.20</span></div><div class="muted small">by JustPLGuy</div></div></div>
+      <div class="h1">Load your save</div>
+      <p class="muted">In the game open <b>SAVES</b>, copy your save code (it starts with <span class="mono">D2S1:</span>) and paste it here. You can also open a .txt file with a code, or the game's own <span class="mono">save.json</span>.</p>
+      <label class="sr" for="code">Save code</label>
+      <textarea class="in" id="code" placeholder="D2S1:..." spellcheck="false"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn gold big" id="loadBtn" type="button">Load save</button>
+        <button class="btn" id="pasteBtn" type="button">Paste clipboard</button>
+        <button class="btn" id="fileBtn" type="button">Open file…</button>
+        <button class="btn soft" id="gameBtn" type="button" title="Reads the copy of your save the game keeps on this computer">Load from game</button>
+        <input type="file" id="fileIn" class="hidden" accept=".txt,.json,.d2s,text/plain,application/json">
+        <div style="flex:1"></div>
+        <a href="#" data-url="https://discord.gg/nENzQxTh4" class="ext">Discord · help &amp; updates</a>
+      </div>
+      <p class="small muted" style="margin-top:14px">Made for offline fun, not for the ladder: the game marks edited saves, and runs with them don't count towards leaderboards. Keep your original code.</p>
+      <p class="small muted">The editor runs in your browser: your save never leaves this computer unless you choose Share after an export.</p>
+    </div>
+    <article class="seo" data-noi18n>
+      <h1>D2 Survivors Save Editor: free online save editor</h1>
+      <p>Edit your <b>D2 Survivors</b> save right in the browser. Paste your save code, change your heroes, gear, stash, gold and progress, then paste the new code back into the game. It is free, needs no install, works on phone and desktop and comes in 6 languages.</p>
+      <div class="seo-grid">
+        <section><h2>Heroes</h2><p>Level, stats and skill points, skills and passives, belt and potions, wings and Cain's quests, the Golden Bow, and progress from Normal through Nightmare and Hell up to Terror tiers.</p></section>
+        <section><h2>Items &amp; runewords</h2><p>Create magic, rare, unique and set items, every runeword and jewels with real stat ranges. A multi-threaded search finds the perfect rolls, and items are generated exactly like in the game, so they stay legit.</p></section>
+        <section><h2>Stash, Temper &amp; gold</h2><p>Move items between heroes, the mercenary, the personal stash and the shared stash tabs. Temper items at Charsi's forge, use the Hellforge, set your gold and Charsi levels.</p></section>
+        <section><h2>Account tools</h2><p>Max your account in one click, complete the unique collection, check every item for legit or not legit, browse the item encyclopedia, manage saves and undo any change.</p></section>
+      </div>
+      <h2>FAQ</h2>
+      <div class="seo-faq"><details><summary>Is the D2 Survivors Save Editor free?</summary><p>Yes. The editor is completely free, with every feature unlocked. There is no paid or demo version.</p></details><details><summary>Do I need to install anything?</summary><p>No. The editor runs right in your web browser on Windows, Mac, Linux, Android and iPhone. Open the page, paste your save code and start editing.</p></details><details><summary>How do I edit my D2 Survivors save?</summary><p>In the game open SAVES and copy your save code (it starts with D2S1:). Paste it here, make your changes, then click Review &amp; export and paste the new code back into the game.</p></details><details><summary>Are the items legit?</summary><p>Items are generated the same way the game generates them, so uniques, sets, runewords, magic and rare items, jewels and charms stay legit. The Save check page marks every item as legit or not legit.</p></details><details><summary>Can I use edited saves on the ladder?</summary><p>No. The game marks edited saves, and runs with them don&#x27;t count towards leaderboards. The editor is made for offline fun and for testing builds, so keep your original code.</p></details><details><summary>Does my save leave my computer?</summary><p>No. Your save stays in your browser unless you choose Share after an export, and sharing never sends your nickname. The editor only counts exports anonymously (just +1 and the editor version, no save, no nickname), and the site uses Cloudflare Web Analytics without cookies.</p></details><details><summary>Which languages does the editor support?</summary><p>English, German, French, Korean, Polish and Chinese.</p></details></div>
+      <p class="seo-note">D2 Survivors Save Editor is a free, unofficial fan tool by <a href="https://justplguy.com/" target="_blank" rel="noopener">JustPLGuy</a>. It is not affiliated with the creator of D2 Survivors or with Blizzard Entertainment. Diablo is a trademark of Blizzard Entertainment.</p>
+    </article>
+  </section>
+
+  <div class="body hidden" id="shell">
+    <nav class="side" id="nav" aria-label="Sections">
+      <a href="#max" data-p="max" data-i="★︎" class="navmax">Max your account <span class="new" data-noi18n>NEW</span></a>
+      <div class="grp" data-g="hero"><button type="button" class="lbl grp-h" aria-expanded="false"><span class="pm" aria-hidden="true">+</span><span>Hero</span></button>
+      <div class="gi">
+      <a href="#char" data-p="char" data-i="⚔︎">Character &amp; Mercenary</a>
+      <a href="#skills" data-p="skills" data-i="✦︎">Skills</a>
+      <a href="#belt" data-p="belt" data-i="⚗︎">Belt &amp; Potions</a>
+      <a href="#quests" data-p="quests" data-i="❖︎">Wings + Quests</a>
+      </div></div>
+      <div class="grp" data-g="items"><button type="button" class="lbl grp-h" aria-expanded="false"><span class="pm" aria-hidden="true">+</span><span>Items</span></button>
+      <div class="gi">
+      <a href="#gear" data-p="gear" data-i="⛨︎">Gear &amp; Inventory</a>
+      <a href="#stash" data-p="stash" data-i="▦︎">Stash</a>
+      <a href="#create" data-p="create" data-i="✚︎">Create item</a>
+      <a href="#jewels" data-p="jewels" data-i="◆︎">Jewels</a>
+      <a href="#essence" data-p="essence" data-i="✺︎">Essences</a>
+      <a href="#keys" data-p="keys" data-i="⚿︎">Keys &amp; Organs</a>
+      <a href="#temper" data-p="temper" data-i="⚒︎">Temper</a>
+      <a href="#dev" data-p="dev" data-i="⚙︎">DEV GENERATION</a>
+      </div></div>
+      <div class="grp" data-g="economy"><button type="button" class="lbl grp-h" aria-expanded="false"><span class="pm" aria-hidden="true">+</span><span>Economy</span></button>
+      <div class="gi">
+      <a href="#gold" data-p="gold" data-i="◎︎">Gold + Charsi Requirements</a>
+      <a href="#charsi" data-p="charsi" data-i="⬆︎">Charsi Levels</a>
+      </div></div>
+      <div class="grp" data-g="tools"><button type="button" class="lbl grp-h" aria-expanded="false"><span class="pm" aria-hidden="true">+</span><span>Tools</span></button>
+      <div class="gi">
+      <a href="#ref" data-p="ref" data-i="☰︎">Reference</a>
+      <a href="#check" data-p="check" data-i="✔︎">Check save <span class="pill hidden" id="navBad">0</span></a>
+      <a href="#manager" data-p="manager" data-i="⧉︎">Save Manager</a>
+      <a href="#changelog" data-p="changelog" data-i="✎︎">Editor changelog</a>
+      <a href="#load" data-p="load" data-i="⇪︎">Load another save</a>
+      </div></div>
+      <div class="grow"></div>
+      <a href="#" class="tipjar ext" data-url="https://chatkit.justplguy.com/">💬 CHATKIT - MY GPT TOOL 💬</a>
+      <a href="#" class="kofi ext" data-url="https://ko-fi.com/justplguy">☕ Support me on Ko-fi</a>
+      <a href="#" class="discord ext" data-url="https://discord.gg/nENzQxTh4">Discord · help &amp; updates</a>
+    </nav>
+    <main class="page" id="page"></main>
+  </div>
+
+  <footer class="bottom hidden" id="foot">
+    <span class="okc" id="fLegit">0 legit</span>
+    <span class="badc" id="fBad"></span>
+    <span id="fBuild" class="bad"></span>
+    <div class="grow"></div>
+    <span id="fChanges" style="color:var(--text)">No changes</span>
+    <button class="btn" id="undoBtn" type="button" disabled>Undo</button>
+    <button class="btn gold" id="exportBtn" type="button">Review &amp; export</button>
+  </footer>
+</div>
+
+<div id="boot"><div class="card cardpad stack" style="max-width:520px;text-align:center;align-items:center"><img src="logo-256.png" alt="D2 Survivors Save Editor" width="120" height="120" style="border-radius:50%"><div class="wm" data-noi18n><b>D2</b> <span>survivors save editor</span> <span class="ver">v11.20</span></div><div class="spin" aria-hidden="true"></div><div id="bootText" class="muted">Starting…</div></div></div>
+<div id="modal" class="hidden" role="dialog" aria-modal="true"><div class="box"><h2 id="mTitle"></h2><div class="txt" id="mText"></div><div id="mBody"></div><div class="row" id="mBtns" style="justify-content:flex-end;margin-top:14px"></div></div></div>
+<div id="toast" class="hidden"></div>
+<div id="palette" class="hidden"><div class="box"><label class="sr" for="palIn">Search</label><input id="palIn" placeholder="Search items, stats, skills, uniques…" autocomplete="off"><div class="res" id="palRes"></div></div></div>
+
+<script src="pyodide/0.27.7/pyodide.js"></script>
+<script src="i18n.js?v=f8be3fc630"></script>
+<script src="app.js?v=e9d78cf800"></script>
+</body>
+</html>
